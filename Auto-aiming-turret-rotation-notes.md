@@ -20,10 +20,18 @@
 - Use built in SparkMax PID and use `PID.SetReference(<some-value>, ControlType.KPosition)`
   - Note: There should be no benefit in using `ControlType.kVelocity` with the built in SparkMax PID (The Motor.set() functionality should be functionally identical)
 - Need to figure out the mapping of limelight `tx` degree value to motor encoder position
+  - This only requires knowing the gear ratios and 
 
-# Comparison between velocity or position control
+# Comparison between velocity (% output) and position control
 
-- 
+- Velocity controls allows us to ignore any slop in the gearing/assembly for rotating the turret since we directly use the lime light vision to verify if we are on target
+  - Super easy to program
+  - We also don't need to have perfect encoder homing since we only use the encoder position for soft limits instead of aligning with the target
+- Position control means our calibration for when the limelight target is in line with the must be nearly perfect since we will essentially be rotating the turret "blindly"
+  - More difficult to program
+  - Position control would require us to map a `tx` degree value to an encoder position amount and add that amount to the current encoder position
+  - This isn't inherently bad, but I can't see how this would be better than velocity control
+
 
 
 
